@@ -1,16 +1,57 @@
-# React + Vite
+# Walaa Mahmoud — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js (App Router) + React + TypeScript + Tailwind CSS.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export into ./out
+```
 
-## React Compiler
+`next.config.mjs` sets `output: 'export'`, so `npm run build` produces a plain
+static site in `out/` that can be dropped on any host (Hostinger, Surge, Vercel).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Contact form: where her email goes
 
-## Expanding the ESLint configuration
+The form sends through Web3Forms, which forwards every message to one inbox.
+One value to set:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Open https://web3forms.com, type the email address that should receive the
+   messages, and press send. The access key arrives in that inbox. No account.
+2. In this project folder (the one with package.json) create a file named
+   `.env.local` and put one line in it:
+
+   ```
+   NEXT_PUBLIC_WEB3FORMS_KEY=paste-the-key-here
+   ```
+
+3. Run `npm run build` again. The key is baked in at build time, so the site has
+   to be rebuilt and re-uploaded after the key changes.
+
+Until the key is set the form shows a clear "not connected" message and offers
+WhatsApp instead.
+
+## Placeholders to replace
+
+In `components/Footer.tsx`:
+
+- line 13: GitHub link (`https://github.com/`)
+- line 14: LinkedIn link (`https://linkedin.com/in/`)
+- line 16: email (`mailto:your.email@example.com`)
+- line 22: the small note that says the links are placeholders. Delete that line
+  once they are real.
+
+## Structure
+
+- `app/` — layout, page, global design layer (`globals.css`)
+- `components/` — one component per section, plus `SiteEffects` which mounts the
+  behaviour layer
+- `lib/site.js` — the behaviour layer (theme, butterflies canvas, reveals,
+  Selected work scroller, contact form, back-to-top), ported from the static build
+- `public/assets` — images and fonts
+
+Tailwind is configured with the palette and fonts from `globals.css` as design
+tokens. The bespoke visual layer stays in `globals.css`; preflight is off so the
+hand-built layout keeps its own heading metrics.
